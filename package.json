@@ -1,0 +1,59 @@
+{
+  "name": "vitalis-fhir",
+  "version": "1.0.0",
+  "description": "The Stellar Standard for FHIR Resource Validation using Zod.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    },
+    "./r4": {
+      "import": "./dist/r4/index.mjs",
+      "require": "./dist/r4/index.cjs",
+      "types": "./dist/r4/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^3.0.0"
+  },
+  "keywords": [
+    "fhir",
+    "hl7",
+    "zod",
+    "validation",
+    "clinical-grade",
+    "ksa-core",
+    "nphies",
+    "healthcare",
+    "r4"
+  ],
+  "author": "Vitalis-FHIR Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vitalis-health/vitalis-fhir.git"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "typescript": "^5.0.0",
+    "vite": "^6.0.0",
+    "vite-plugin-dts": "^4.0.0",
+    "vitest": "^1.0.0"
+  },
+  "peerDependencies": {
+    "zod": "^3.0.0"
+  }
+}
