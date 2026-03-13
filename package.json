@@ -40,11 +40,11 @@
     "healthcare",
     "r4"
   ],
-  "author": "Vitalis-FHIR Contributors",
+  "author": "Supun Geethanjana Jayasinghe",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/vitalis-health/vitalis-fhir.git"
+    "url": "https://github.com/SupunGeethanjana/vitalis-fhir.git"
   },
   "devDependencies": {
     "@types/node": "^25.5.0",
