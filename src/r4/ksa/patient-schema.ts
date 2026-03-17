@@ -39,9 +39,11 @@ export const SaudiPatientSchema = PatientBaseSchema.extend({
             if (id.system === SaudiSystems.NationalID || id.system === SaudiSystems.Iqama) {
                 const result = SaudiIdentifierSchema.safeParse(id);
                 if (!result.success) {
+                    // Use 'as any' to bypass the Zod 4 inference quirk where .issues collapses to {}
+                    const firstIssue = (result.error.issues as any)?.[0];
                     ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        message: `Invalid Saudi ID: ${result.error.errors[0].message}`,
+                        code: "custom",
+                        message: `Invalid Saudi ID: ${firstIssue?.message || 'Unknown error'}`,
                         path: ["identifier", index]
                     });
                 } else {
@@ -53,7 +55,7 @@ export const SaudiPatientSchema = PatientBaseSchema.extend({
 
     if (!hasSaudiId) {
         ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Saudi Patient must have at least one valid Saudi National ID or Iqama ID identifier.",
             path: ["identifier"]
         });
@@ -66,9 +68,10 @@ export const SaudiPatientSchema = PatientBaseSchema.extend({
             if (ext.url === 'http://hl7.org/fhir/StructureDefinition/patient-nationality') {
                 const result = SaudiNationalityExtensionSchema.safeParse(ext);
                 if (!result.success) {
+                    const firstIssue = (result.error.issues as any)?.[0];
                     ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        message: `Invalid Saudi Nationality extension: ${result.error.errors[0].message}`,
+                        code: "custom",
+                        message: `Invalid Saudi Nationality extension: ${firstIssue?.message || 'Unknown error'}`,
                         path: ["extension", index]
                     });
                 }
@@ -77,9 +80,10 @@ export const SaudiPatientSchema = PatientBaseSchema.extend({
             if (ext.url === 'http://hl7.org/fhir/StructureDefinition/patient-religion') {
                 const result = SaudiReligionExtensionSchema.safeParse(ext);
                 if (!result.success) {
+                    const firstIssue = (result.error.issues as any)?.[0];
                     ctx.addIssue({
-                        code: z.ZodIssueCode.custom,
-                        message: `Invalid Saudi Religion extension: ${result.error.errors[0].message}`,
+                        code: "custom",
+                        message: `Invalid Saudi Religion extension: ${firstIssue?.message || 'Unknown error'}`,
                         path: ["extension", index]
                     });
                 }

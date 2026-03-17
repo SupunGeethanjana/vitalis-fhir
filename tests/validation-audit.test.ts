@@ -13,8 +13,8 @@ describe('Validation Audit - Choice Elements', () => {
     const result = ObservationSchema.safeParse(data);
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.errors[0].message).toContain('at most one value[x] field');
-      expect(result.error.errors[0].message).toContain('valueQuantity, valueString');
+      expect((result.error.issues as any)?.[0].message).toContain('at most one value[x] field');
+      expect((result.error.issues as any)?.[0].message).toContain('valueQuantity, valueString');
     }
   });
 
@@ -28,7 +28,7 @@ describe('Validation Audit - Choice Elements', () => {
     const result = MedicationRequestSchema.safeParse(data);
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.errors[0].message).toContain('exactly one of medicationCodeableConcept OR medicationReference (none given)');
+      expect((result.error.issues as any)?.[0].message).toContain('exactly one of medicationCodeableConcept OR medicationReference (none given)');
     }
   });
 
@@ -44,7 +44,7 @@ describe('Validation Audit - Choice Elements', () => {
     const result = MedicationRequestSchema.safeParse(data);
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.errors[0].message).toContain('Found: medicationCodeableConcept, medicationReference');
+      expect((result.error.issues as any)?.[0].message).toContain('Found: medicationCodeableConcept, medicationReference');
     }
   });
 
@@ -57,7 +57,7 @@ describe('Validation Audit - Choice Elements', () => {
     const result = PatientSchema.safeParse(data);
     expect(result.success).toBe(false);
     if (!result.success) {
-      expect(result.error.errors[0].message).toContain('at most one of deceasedBoolean OR deceasedDateTime');
+      expect((result.error.issues as any)?.[0].message).toContain('at most one of deceasedBoolean OR deceasedDateTime');
     }
   });
 });
@@ -71,7 +71,7 @@ describe('Validation Audit - Date/Time Primitives', () => {
     const result = PatientSchema.safeParse(data);
     expect(result.success).toBe(false);
     if (!result.success) {
-      const error = result.error.errors.find(e => e.path.includes('birthDate'));
+      const error = (result.error.issues as any).find((e: any) => e.path.includes('birthDate'));
       expect(error?.message).toBe('Invalid FHIR R4 date format (expected YYYY, YYYY-MM, or YYYY-MM-DD)');
     }
   });
@@ -84,7 +84,7 @@ describe('Validation Audit - Date/Time Primitives', () => {
     const result = PatientSchema.safeParse(data);
     expect(result.success).toBe(false);
     if (!result.success) {
-      const error = result.error.errors.find(e => e.path.includes('deceasedDateTime'));
+      const error = (result.error.issues as any).find((e: any) => e.path.includes('deceasedDateTime'));
       expect(error?.message).toBe('Invalid FHIR R4 dateTime format (e.g. 2023-10-27T10:30:00Z)');
     }
   });
@@ -110,7 +110,7 @@ describe('Validation Audit - Saudi Integration Regression', () => {
     const result = KSA.SaudiPatientSchema.safeParse(invalidSaudi);
     expect(result.success).toBe(false);
     if (!result.success) {
-       expect(result.error.errors[0].message).toContain('Invalid Saudi ID');
+      expect((result.error.issues as any)?.[0].message).toContain('Invalid Saudi ID');
     }
   });
 });

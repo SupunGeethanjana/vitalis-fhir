@@ -1,6 +1,14 @@
 # Vitalis
 **The Pulse of Data Integrity.**
 
+[![npm version](https://img.shields.io/npm/v/vitalis-fhir?color=brightgreen&label=npm)](https://www.npmjs.com/package/vitalis-fhir)
+[![npm downloads](https://img.shields.io/npm/dm/vitalis-fhir?color=blue)](https://www.npmjs.com/package/vitalis-fhir)
+[![license](https://img.shields.io/npm/l/vitalis-fhir)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![FHIR R4](https://img.shields.io/badge/FHIR-R4-red?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PC9zdmc+)](https://hl7.org/fhir/R4/)
+[![KSA-Core](https://img.shields.io/badge/KSA--Core-NPHIES-green)](https://www.nphies.sa/)
+[![Zod](https://img.shields.io/badge/powered%20by-Zod-3068B7)](https://zod.dev/)
+
 Vitalis (`vitalis-fhir`) is a high-performance, open-source TypeScript library providing strict, clinical-grade FHIR R4 validation powered by [Zod](https://zod.dev). Works in **both frontend and backend** environments — React, Vue, Angular, Next.js, Node.js, and Edge/Serverless.
 
 ## Why Vitalis?
@@ -17,8 +25,10 @@ In medicine, *Vitalis* refers to that which is necessary for life. In healthcare
 
 ## Installation
 
+> **Beta Release** — APIs are stable but may evolve. Use in production at your own discretion.
+
 ```bash
-npm install vitalis-fhir zod
+npm install vitalis-fhir@beta zod
 ```
 
 ## Supported Resources (R4) - Phase 1 Complete (30)

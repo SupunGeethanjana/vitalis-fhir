@@ -1,6 +1,6 @@
 {
   "name": "vitalis-fhir",
-  "version": "1.0.0",
+  "version": "0.1.0-beta.3",
   "description": "The Stellar Standard for FHIR Resource Validation using Zod.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -8,14 +8,14 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.cjs",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.cjs"
     },
     "./r4": {
+      "types": "./dist/r4/index.d.ts",
       "import": "./dist/r4/index.mjs",
-      "require": "./dist/r4/index.cjs",
-      "types": "./dist/r4/index.d.ts"
+      "require": "./dist/r4/index.cjs"
     }
   },
   "files": [
@@ -27,7 +27,7 @@
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
-    "zod": "^3.0.0"
+    "zod": "^4.3.6"
   },
   "keywords": [
     "fhir",
@@ -54,6 +54,6 @@
     "vitest": "^1.0.0"
   },
   "peerDependencies": {
-    "zod": "^3.0.0"
+    "zod": "^4.3.6"
   }
 }

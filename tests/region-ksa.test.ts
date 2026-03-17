@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { SaudiNationalIdSchema, SaudiIqamaIdSchema, SaudiPatientSchema } from '../src/r4/ksa';
 
 describe('Saudi Core (KSA-Core) Validation', () => {
-    
+
     describe('Saudi Identifiers', () => {
         it('should validate a correct Saudi National ID (starts with 1)', () => {
             const validId = { system: 'http://nphies.sa/identifier/nationalid', value: '1098765432' };
@@ -45,7 +45,7 @@ describe('Saudi Core (KSA-Core) Validation', () => {
             const result = SaudiPatientSchema.safeParse(nonSaudiPatient);
             expect(result.success).toBe(false);
             if (!result.success) {
-                expect(result.error.errors[0].message).toContain('at least one valid Saudi National ID or Iqama ID');
+                expect((result.error.issues as any)?.[0].message).toContain('at least one valid Saudi National ID or Iqama ID');
             }
         });
     });

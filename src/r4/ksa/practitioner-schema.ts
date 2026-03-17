@@ -9,14 +9,14 @@ import { SaudiSystems } from './common';
 export const SaudiPractitionerSchema = PractitionerSchema.extend({
     // Practitioners in Saudi must typically have a professional license from MOH or SCHS.
     identifier: z.array(z.any()).min(1, "Saudi Practitioner must have at least one identifier (MOH or SCHS license recommended)"),
-}).superRefine((data, ctx) => {
-    const hasSaudiLicense = data.identifier?.some((id: any) => 
+}).superRefine((data: any, ctx) => {
+    const hasSaudiLicense = data.identifier?.some((id: any) =>
         id.system === SaudiSystems.MOHLicense || id.system === SaudiSystems.SCHSLicense
     );
 
     if (!hasSaudiLicense) {
         ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Saudi Practitioner should have at least one valid MOH License or Saudi Commission for Health Specialties (SCHS) license.",
             path: ["identifier"]
         });
