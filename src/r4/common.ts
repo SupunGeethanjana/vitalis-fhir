@@ -16,6 +16,14 @@ export const CodingSchema = z.object({
 });
 
 /**
+ * Zod schema for FHIR R4 Period datatype.
+ */
+export const PeriodSchema = z.object({
+    start: z.string().optional(),
+    end: z.string().optional(),
+});
+
+/**
  * Zod schema for FHIR R4 CodeableConcept datatype.
  */
 export const CodeableConceptSchema = z.object({
@@ -41,10 +49,7 @@ export const IdentifierSchema = z.object({
     type: CodeableConceptSchema.optional(),
     system: z.string().optional(),
     value: z.string().optional(),
-    period: z.object({
-        start: z.string().optional(),
-        end: z.string().optional(),
-    }).optional(),
+    period: PeriodSchema.optional(),
     assigner: ReferenceSchema.optional(),
 });
 
@@ -61,6 +66,21 @@ export const ExtensionSchema: z.ZodType<any> = z.lazy(() => z.object({
     valueReference: ReferenceSchema.optional(),
     extension: z.array(ExtensionSchema).optional()
 }));
+
+/**
+ * Zod schema for FHIR R4 Attachment datatype.
+ * Spec: https://hl7.org/fhir/R4/datatypes.html#Attachment
+ */
+export const AttachmentSchema = z.object({
+    contentType: z.string().optional(),
+    language: z.string().optional(),
+    data: z.string().optional(),
+    url: z.string().optional(),
+    size: z.number().optional(),
+    hash: z.string().optional(),
+    title: z.string().optional(),
+    creation: z.string().optional(),
+});
 
 /**
  * Zod schema for FHIR R4 Meta datatype.

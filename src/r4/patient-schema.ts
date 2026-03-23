@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { CodeableConceptSchema, ReferenceSchema, ExtensionSchema, MetaSchema, NarrativeSchema, FhirDateSchema, FhirDateTimeSchema, IdentifierSchema } from './common';
+import { CodeableConceptSchema, ReferenceSchema, ExtensionSchema, MetaSchema, NarrativeSchema, FhirDateSchema, FhirDateTimeSchema, IdentifierSchema, AttachmentSchema, PeriodSchema } from './common';
 
 /**
  * FHIR R4 Patient schema.
@@ -13,7 +13,7 @@ const HumanNameSchema = z.object({
     given: z.array(z.string()).optional(),
     prefix: z.array(z.string()).optional(),
     suffix: z.array(z.string()).optional(),
-    period: z.object({ start: z.string().optional(), end: z.string().optional() }).optional(),
+    period: PeriodSchema.optional(),
     extension: z.array(ExtensionSchema).optional(),
 });
 
@@ -22,6 +22,7 @@ const ContactPointSchema = z.object({
     value: z.string().optional(),
     use: z.enum(['home', 'work', 'temp', 'old', 'mobile']).optional(),
     rank: z.number().int().positive().optional(),
+    period: PeriodSchema.optional(),
     extension: z.array(ExtensionSchema).optional(),
 });
 
@@ -35,6 +36,7 @@ const AddressSchema = z.object({
     state: z.string().optional(),
     postalCode: z.string().optional(),
     country: z.string().optional(),
+    period: PeriodSchema.optional(),
     extension: z.array(ExtensionSchema).optional(),
 });
 
@@ -55,13 +57,18 @@ export const PatientBaseSchema = z.object({
     maritalStatus: CodeableConceptSchema.optional(),
     multipleBirthBoolean: z.boolean().optional(),
     multipleBirthInteger: z.number().int().optional(),
+    photo: z.array(AttachmentSchema).optional(),
     contact: z.array(z.object({
         relationship: z.array(CodeableConceptSchema).optional(),
+        role: z.array(CodeableConceptSchema).optional(),
         name: HumanNameSchema.optional(),
+        additionalName: z.array(HumanNameSchema).optional(),
         telecom: z.array(ContactPointSchema).optional(),
         address: AddressSchema.optional(),
+        additionalAddress: z.array(AddressSchema).optional(),
         gender: z.enum(['male', 'female', 'other', 'unknown']).optional(),
         organization: ReferenceSchema.optional(),
+        period: PeriodSchema.optional(),
         extension: z.array(ExtensionSchema).optional(),
         modifierExtension: z.array(ExtensionSchema).optional(),
     })).optional(),

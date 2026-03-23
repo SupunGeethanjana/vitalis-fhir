@@ -1,6 +1,6 @@
 {
   "name": "vitalis-fhir",
-  "version": "0.1.0-beta.3",
+  "version": "0.1.0-beta.4",
   "description": "The Stellar Standard for FHIR Resource Validation using Zod.",
   "type": "module",
   "main": "./dist/index.cjs",

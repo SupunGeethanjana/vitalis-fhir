@@ -17,6 +17,14 @@ const QuantitySchema = z.object({
     modifierExtension: z.array(ExtensionSchema).optional(),
 });
 
+const ObservationComponentSchema = z.object({
+    code: CodeableConceptSchema,
+    valueQuantity: QuantitySchema.optional(),
+    valueString: z.string().optional(),
+    valueCodeableConcept: CodeableConceptSchema.optional(),
+    interpretation: z.array(CodeableConceptSchema).optional(),
+});
+
 /**
  * Zod schema for validating FHIR R4 Observation resources.
  */
@@ -36,6 +44,10 @@ export const ObservationSchema = z.object({
     valueCodeableConcept: CodeableConceptSchema.optional(),
     valueString: z.string().optional(),
     valueBoolean: z.boolean().optional(),
+    interpretation: z.array(CodeableConceptSchema).optional(),
+    bodySite: CodeableConceptSchema.optional(),
+    note: z.array(z.object({ text: z.string() })).optional(),
+    component: z.array(ObservationComponentSchema).optional(),
     dataAbsentReason: CodeableConceptSchema.optional(),
     extension: z.array(ExtensionSchema).optional(),
     modifierExtension: z.array(ExtensionSchema).optional(),
